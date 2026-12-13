@@ -1,0 +1,23 @@
+{
+  "skills": [
+    {
+      "name": "ponytail",
+      "source": "https://github.com/DietrichGebert/ponytail",
+      "sourcePath": "skills/ponytail",
+      "revision": "5cc61361772831d090f2f4c37129580d3be692ff",
+      "path": ".agents/skills/ponytail",
+      "license": "MIT",
+      "licenseScope": "Main software licence; see bundled licence."
+    },
+    {
+      "name": "archify",
+      "source": "https://github.com/tt-a1i/archify",
+      "sourcePath": "archify",
+      "revision": "e49d268e89f10970039b2e14975a2da39720fa73",
+      "path": ".agents/skills/archify",
+      "license": "Apache-2.0 AND MIT",
+      "licenseScope": "Main software licences; see bundled notices for third-party asset terms.",
+      "notices": ".agents/skills/archify/THIRD_PARTY_NOTICES.md"
+    }
+  ]
+}

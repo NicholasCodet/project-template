@@ -1,0 +1,103 @@
+name: Repository Checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    name: Repository Integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - name: Check required files
+        run: |
+          test -f README.md
+          test -f AGENTS.md
+          test -f .gitignore
+          test -f .editorconfig
+          test -f .agents/skills.json
+
+      - name: Validate skill registry
+        run: python3 -m json.tool .agents/skills.json > /dev/null
+
+      - name: Validate skill files
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          registry = Path(".agents/skills.json")
+          data = json.loads(registry.read_text())
+
+          import re
+          names, paths = set(), set()
+          for skill in data["skills"]:
+              for key in ("name", "source", "sourcePath", "revision", "path", "license"):
+                  if not isinstance(skill.get(key), str) or not skill[key].strip():
+                      raise SystemExit(f"Missing registry field: {key}")
+              if skill["name"] in names or skill["path"] in paths:
+                  raise SystemExit("Duplicate registry name or path")
+              names.add(skill["name"])
+              paths.add(skill["path"])
+              if not re.fullmatch(r"[0-9a-f]{40}", skill["revision"]):
+                  raise SystemExit("Invalid revision")
+              path = Path(skill["path"])
+              if path.is_absolute() or ".." in path.parts or not path.resolve().is_relative_to(Path('.agents/skills').resolve()):
+                  raise SystemExit("Unsafe skill path")
+              for required in ("SKILL.md", "LICENSE"):
+                  if not (path / required).is_file():
+                      raise SystemExit(f"Missing file: {path / required}")
+              if skill["name"] == "archify":
+                  for notice in ("LICENSE-MIT", "NOTICE", "THIRD_PARTY_NOTICES.md"):
+                      if not (path / notice).is_file():
+                          raise SystemExit(f"Missing notice: {path / notice}")
+          PY
+
+      - name: Validate skill metadata
+        run: |
+          ruby - <<'RUBY'
+          require 'yaml'
+          Dir.glob('.agents/skills/*/SKILL.md').each do |file|
+            text = File.read(file)
+            match = text.match(/\A---\s*\n(.*?)\n---\s*\n/m) or abort "Invalid frontmatter: #{file}"
+            meta = YAML.safe_load(match[1])
+            name = File.basename(File.dirname(file))
+            abort "Invalid name: #{file}" unless meta.is_a?(Hash) && meta['name'] == name && name.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/) && name.length <= 64
+            description = meta['description']
+            abort "Invalid description: #{file}" unless description.is_a?(String) && !description.strip.empty? && description.length <= 1024
+            puts "Valid metadata: #{name}"
+          end
+          RUBY
+
+  security:
+    name: Secret Detection
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Scan for secrets
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz \
+            --output "$RUNNER_TEMP/gitleaks.tar.gz"
+          echo "a65b5253807a68ac0cafa4414031fd740aeb55f54fb7e55f386acb52e6a840eb  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact=100 --exit-code 1 .
