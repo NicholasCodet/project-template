@@ -18,8 +18,12 @@ simplicity, security, accessibility and maintainability.
 
 If native skill discovery or `$` invocation is unavailable, ask the agent to read `.agents/skills/project-init/SKILL.md` and follow it explicitly.
 
-The initialisation process adapts this template to the
-project's requirements, technical stack and constraints.
+Initialisation discovers the project's goals and constraints, checks
+the proposed stack and local tools, and presents an architecture and
+setup for approval. After approval, it configures the environment and
+stack-specific CI where useful, reviews relevant skills, and verifies
+the result. Installations and external skill integrations need approval.
+Existing work is preserved and incomplete setup is reported.
 
 No application stack is imposed by default.
 
@@ -48,31 +52,51 @@ No application stack is imposed by default.
 
 ## Agent Capabilities
 
-| Skill | Purpose |
+| Skill | Responsibility and activation |
 | --- | --- |
-| Project Init | Project discovery and initialisation |
-| Stack Context | Technical knowledge and dependency maintenance |
-| Ponytail | Implementation simplicity |
-| CodeGraph | Codebase exploration and impact analysis |
-| Archify | Architecture visualisation and diagnosis |
+| Project Init | Discover and initialise a project when explicitly requested. |
+| Stack Context | Verify the stack, tools and compatibility during initialisation, adoption, migrations or maintenance reviews. |
+| Ponytail | Challenge unnecessary complexity in relevant implementation, architecture and refactoring work. |
+| CodeGraph | Explore complex code relationships and impact using the optional local CLI. |
+| Find Skills | Discover and evaluate specialised skills on request or during project initialisation. |
+| SkillSpector | Review external skills before integration or updates, or on explicit request. |
+| Security Audit | Audit security when explicitly requested or needed for a release review. |
+| Task Routing | Assess execution strategy when explicitly requested or when complexity, risk or uncertainty warrants it. |
+| Test and Debug | Investigate non-trivial defects and verify behaviour changes and regressions. |
+| Code Review | Review changes when requested or when substantial work needs a dedicated assessment. |
+| Release Check | Assess readiness before important deliveries, release candidates or publication. |
+| Architecture Map | Map or diagnose architecture on request or when a substantial architecture investigation warrants it. |
 
 Skills are used selectively according to the project's
 requirements and the current task.
+
+Architecture Map offers **MAP** for understanding structure,
+**DIAGNOSE** for structural risks, and **FULL** for both. It prefers
+editable Mermaid diagrams and can produce standalone HTML reports when
+requested. Saved diagrams retain their Mermaid source; HTML reports
+embed local assets and do not require external rendering services.
 
 ## Environment Requirements
 
 The template does not require a specific application
 runtime, language or framework.
 
-Some optional agent capabilities have their own
-runtime or tooling requirements:
+Git is needed for version control. The local integrity checks use
+Python 3.9 or later; the workflow's skill metadata check uses Ruby.
+GitHub Actions runs these checks and downloads its pinned, verified
+Gitleaks CLI for secret detection.
 
-| Tool | Purpose | Requirement |
-| --- | --- | --- |
-| Git | Version control | Required |
-| Node.js 18 or later | Archify | When used |
-| Chrome or Chromium | Archify browser checks | For native diagram finalisation |
-| CodeGraph CLI | Code intelligence | Optional; verify availability and compatibility when used |
+Optional agent tooling is separate from application dependencies:
+
+- CodeGraph CLI is used only for relevant code exploration; disable
+  telemetry with `CODEGRAPH_TELEMETRY=0` for each command.
+- SkillSpector CLI is used for external skill reviews in static-only
+  mode. Its skill documents the supported version and installation
+  prerequisites; static scans can contact OSV.dev.
+- Mermaid CLI (`mmdc`) can render architecture diagrams locally for
+  standalone HTML reports. Rendering may require Node.js and a compatible
+  local headless browser. None is required for ordinary initialisation;
+  Markdown and editable Mermaid remain available as a fallback.
 
 Required tools and compatible versions are verified
 during project initialisation or when a relevant
@@ -103,6 +127,15 @@ Environment example files must contain placeholders, never real secrets.
 External skills are tracked in `.agents/skills.json`
 using their official sources and installed revisions.
 
+Each external skill's `integrity` maps every bundle-relative POSIX file
+path, sorted by path, to its SHA-256 digest. CI checks the complete local
+file set and rejects symlinks; custom skills are not in this registry.
+For an approved update, verify the upstream revision, review all changes
+and licences, then explicitly update the revision and the sorted file
+digests together. Run `python3 scripts/verify_skill_integrity.py` and
+`python3 scripts/test_skill_integrity.py` afterwards. Never refresh
+digests merely to make a failed check pass.
+
 Dependency and skill updates should be reviewed
 before being applied.
 
@@ -131,16 +164,8 @@ The project follows Conventional Commits.
 Agent-generated commit messages are suggestions
 and require human approval before execution.
 
-## Licensing
+## Intended Use
 
-This template is intended for private use. Externally sourced skills retain
-their respective licences and copyright notices.
-
-Archify includes third-party resources with differing terms, including
-non-commercial and share-alike restrictions on some brand marks. Review
-its [third-party notices](.agents/skills/archify/THIRD_PARTY_NOTICES.md)
-before commercial use or redistribution of restricted resources or the
-bundled package. Generic shapes and icons are the default for diagrams.
-
-The licence of each derived project should be
-defined according to its own requirements.
+This template is intended for private use. Externally sourced skills
+retain their own licences and notices; review distribution terms before
+sharing the template or a derived project.

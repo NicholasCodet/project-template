@@ -58,11 +58,12 @@ jobs:
               for required in ("SKILL.md", "LICENSE"):
                   if not (path / required).is_file():
                       raise SystemExit(f"Missing file: {path / required}")
-              if skill["name"] == "archify":
-                  for notice in ("LICENSE-MIT", "NOTICE", "THIRD_PARTY_NOTICES.md"):
-                      if not (path / notice).is_file():
-                          raise SystemExit(f"Missing notice: {path / notice}")
           PY
+
+      - name: Verify external skill integrity
+        run: |
+          python3 scripts/verify_skill_integrity.py
+          python3 scripts/test_skill_integrity.py
 
       - name: Validate skill metadata
         run: |

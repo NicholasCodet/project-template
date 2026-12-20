@@ -7,17 +7,11 @@
       "revision": "5cc61361772831d090f2f4c37129580d3be692ff",
       "path": ".agents/skills/ponytail",
       "license": "MIT",
-      "licenseScope": "Main software licence; see bundled licence."
-    },
-    {
-      "name": "archify",
-      "source": "https://github.com/tt-a1i/archify",
-      "sourcePath": "archify",
-      "revision": "e49d268e89f10970039b2e14975a2da39720fa73",
-      "path": ".agents/skills/archify",
-      "license": "Apache-2.0 AND MIT",
-      "licenseScope": "Main software licences; see bundled notices for third-party asset terms.",
-      "notices": ".agents/skills/archify/THIRD_PARTY_NOTICES.md"
+      "licenseScope": "Main software licence; see bundled licence.",
+      "integrity": {
+        "LICENSE": "5213b04ddaa6cd0d7225a4c0e76dd8edf57db5960360bf27c6e03865d8cece5c",
+        "SKILL.md": "9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509"
+      }
     }
   ]
 }

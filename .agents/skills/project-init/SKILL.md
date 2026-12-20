@@ -147,8 +147,13 @@ and premature optimisation.
 Use the `ponytail` skill when relevant to challenge
 unnecessary complexity.
 
-Use `archify` only when explicitly requested or when
-the user approves a proposed architecture visualisation.
+When architecture visualisation is requested, use `architecture-map`
+as appropriate. If a standalone HTML diagram is needed, check for a
+suitable local renderer such as Mermaid CLI (`mmdc`) and its runtime
+requirements. If unavailable, offer Markdown and editable Mermaid as
+an alternative; request approval before installing any tool. Mermaid
+CLI, Node.js and a headless browser are not required for ordinary
+initialisation.
 
 Present the proposal before implementation.
 
@@ -184,8 +189,11 @@ that require additional approval.
 
 ## 6. Project Skills
 
-Review available skills and identify project-specific
-capabilities that could provide meaningful value.
+After the project scope and technology stack are approved, use
+`find-skills` to review existing project and user-level capabilities
+and identify specialised skills that could provide meaningful value.
+Continue without additional skills when they are unnecessary.
+Use `skillspector` before integrating an external skill.
 
 For each proposed external skill:
 
@@ -214,8 +222,8 @@ Keep optional tools non-blocking when unavailable.
 Preserve the universal repository checks unless an
 approved project requirement justifies changing them.
 
-Design a project-specific CI workflow based on
-the actual technology stack.
+After stack and architecture approval, design a project-specific CI
+workflow based on the actual technology stack.
 
 Where relevant, configure:
 

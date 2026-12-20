@@ -31,8 +31,9 @@ assistance and delegated implementation.
 - Reuse information already provided by the user.
 - Clearly communicate assumptions and uncertainties.
 
-Support single-agent and multi-agent workflows without
-requiring a specific orchestration system.
+Work towards the authorised goal until it is complete, reporting
+blockers and unresolved uncertainty. Prefer single-agent execution;
+support multi-agent workflows without requiring an orchestration system.
 
 Prefer existing skills over additional agents when
 they can achieve the same objective effectively.
@@ -264,24 +265,6 @@ Do not require CodeGraph for the application to function.
 
 Verify important graph findings against the actual code.
 
-### Archify
-
-Use `archify` on explicit request or after approval
-of a proposed architecture visualisation or diagnosis.
-
-Do not generate diagrams systematically.
-
-Disable its external update checks when executing
-Archify commands:
-
-    ARCHIFY_UPDATE_CHECK_DISABLED=1
-
-Preserve the official skill and its bundled resources.
-
-Use generic diagram shapes and icons by default. Before commercial
-use or redistribution of restricted third-party resources or the
-bundled package, explicitly review the applicable licences and notices.
-
 ### General Tool Policy
 
 - Prefer existing tools and capabilities.
@@ -310,6 +293,10 @@ When reviewing or updating external skills:
 8. Verify the resulting installation.
 
 Preserve applicable licence files and notices.
+
+Use SkillSpector before installing or updating external skills.
+Record approved bundles and integrity hashes in the registry; never
+bypass checks or automatically accept unexpected content changes.
 
 Do not install or update skills from unverified sources.
 
@@ -438,3 +425,67 @@ the applicable higher-priority instructions.
 
 Do not modify upstream skills solely to resolve differences
 in project-specific behaviour.
+
+## Task routing
+
+Use task-routing when task complexity, uncertainty, risk,
+or potential resource savings justify it.
+
+Prefer direct single-agent execution for routine tasks.
+Do not introduce unnecessary planning, delegation,
+or model switching.
+
+Request approval before introducing multi-agent orchestration
+or modifying persistent model settings.
+
+## Testing and debugging
+
+Use test-and-debug for non-trivial behaviour changes,
+complex defects, and regression prevention.
+
+Investigate root causes before applying permanent fixes.
+Define acceptance criteria and verify the resulting behaviour.
+
+Use test-driven development when appropriate,
+without introducing unnecessary testing overhead.
+
+Never claim that unexecuted tests or checks have passed.
+
+## Code review
+
+Use code-review when explicitly requested or when
+substantial changes require a dedicated quality assessment.
+
+Evaluate correctness, maintainability, security, accessibility,
+simplicity, and regression risks.
+
+Distinguish defects from subjective preferences. For a review-only
+request, present findings and obtain approval before making corrections;
+do not request approval again for corrections already authorised.
+
+## Release readiness
+
+Use release-check before important deliveries,
+release candidates, deployments, or publications.
+
+Verify applicable functional, engineering, security,
+accessibility, and distribution requirements.
+
+Report failed and unverified checks explicitly.
+
+Never publish, deploy, or release without explicit
+user approval.
+
+## Architecture analysis
+
+Use architecture-map when explicitly requested,
+when investigating structural architecture concerns,
+or when substantial architectural changes justify it.
+
+Prefer CodeGraph and existing analysis tools
+for evidence-based structural investigation.
+
+Distinguish observed architecture from proposed architecture.
+
+Do not generate unnecessary documentation or modify
+architectural decisions without user approval.
