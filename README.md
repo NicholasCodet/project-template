@@ -1,171 +1,140 @@
 # Project Template
 
-A technology-agnostic foundation for building projects
-with AI-assisted development.
+A reusable, technology-agnostic foundation for AI-assisted software development. It supports different languages, platforms and development environments while prioritising simplicity, security, accessibility and maintainability.
 
-Designed to support different languages, frameworks,
-platforms and development environments while prioritising
-simplicity, security, accessibility and maintainability.
+The template does not impose an application stack, orchestration system or paid agent tooling.
 
-## Getting Started
+## Getting started
 
 1. Create a repository using this GitHub template.
 2. Clone the new repository to your local environment.
-3. Open the project in an agent-compatible development environment.
-4. Invoke `$project-init` to begin project discovery
-   and initialisation.
-5. Review and approve the proposed architecture and setup.
+3. Open it in your agent-compatible development environment.
+4. Invoke `$project-init` and provide the project brief, requirements and constraints.
+5. Review and approve the proposed stack, architecture and setup.
 
-If native skill discovery or `$` invocation is unavailable, ask the agent to read `.agents/skills/project-init/SKILL.md` and follow it explicitly.
+If native skill discovery or dollar-sign invocation is unavailable, ask the agent to read `.agents/skills/project-init/SKILL.md` and follow it explicitly.
 
-Initialisation discovers the project's goals and constraints, checks
-the proposed stack and local tools, and presents an architecture and
-setup for approval. After approval, it configures the environment and
-stack-specific CI where useful, reviews relevant skills, and verifies
-the result. Installations and external skill integrations need approval.
-Existing work is preserved and incomplete setup is reported.
+Project initialisation establishes the project context, checks tools and compatibility, identifies useful specialised skills and proposes an appropriate structure and validation strategy. Only after approval does it configure the project and any applicable stack-specific CI. Missing tools and external skill integrations require authorisation.
 
-No application stack is imposed by default.
+Existing work is preserved. Any incomplete setup or unavailable validation is reported. Opening a new session does not automatically initialise the project.
 
-## Project Structure
+## Repository structure
 
-    .
-    ├── .agents/
-    │   ├── skills/
-    │   └── skills.json
-    ├── .github/
-    │   ├── workflows/
-    │   └── dependabot.yml
-    ├── docs/
-    ├── scripts/
-    ├── .editorconfig
-    ├── .gitignore
-    ├── AGENTS.md
-    └── README.md
+```text
+.
+├── .agents/
+│   ├── skills/
+│   └── skills.json
+├── .github/
+│   ├── workflows/
+│   │   ├── ci.yml.template
+│   │   └── repository-checks.yml
+│   └── dependabot.yml
+├── docs/
+├── scripts/
+│   ├── test_skill_integrity.py
+│   └── verify_skill_integrity.py
+├── .editorconfig
+├── .gitignore
+├── AGENTS.md
+└── README.md
+```
 
-- `.agents/skills/` — Agent capabilities.
-- `.agents/skills.json` — External skill dependency registry.
+- `.agents/skills/` — Universal and project-specific agent capabilities.
+- `.agents/skills.json` — Registry of approved external skill bundles.
 - `.github/` — Repository automation and maintenance.
-- `docs/` — Additional documentation when needed.
-- `scripts/` — Project-specific utility scripts.
-- `AGENTS.md` — Agent instructions and collaboration principles.
+- `docs/` — Additional documentation when justified.
+- `scripts/` — Repository integrity checks and other utility scripts when needed.
+- `AGENTS.md` — Agent collaboration, engineering and approval rules.
 
-## Agent Capabilities
+Application-specific files and dependencies are introduced during initialisation, not in the template.
+
+## Agent capabilities
+
+The template provides 12 universal skills. Use them selectively; they are not intended to run together on every task.
 
 | Skill | Responsibility and activation |
 | --- | --- |
-| Project Init | Discover and initialise a project when explicitly requested. |
-| Stack Context | Verify the stack, tools and compatibility during initialisation, adoption, migrations or maintenance reviews. |
-| Ponytail | Challenge unnecessary complexity in relevant implementation, architecture and refactoring work. |
-| CodeGraph | Explore complex code relationships and impact using the optional local CLI. |
-| Find Skills | Discover and evaluate specialised skills on request or during project initialisation. |
-| SkillSpector | Review external skills before integration or updates, or on explicit request. |
-| Security Audit | Audit security when explicitly requested or needed for a release review. |
-| Task Routing | Assess execution strategy when explicitly requested or when complexity, risk or uncertainty warrants it. |
-| Test and Debug | Investigate non-trivial defects and verify behaviour changes and regressions. |
-| Code Review | Review changes when requested or when substantial work needs a dedicated assessment. |
-| Release Check | Assess readiness before important deliveries, release candidates or publication. |
-| Architecture Map | Map or diagnose architecture on request or when a substantial architecture investigation warrants it. |
+| `project-init` | Discover and initialise a project when explicitly requested. |
+| `stack-context` | Check stack compatibility, tool versions and relevant updates during initialisation or technical reviews. |
+| `find-skills` | Discover and evaluate useful specialised skills on request or during initialisation. |
+| `architecture-map` | Map, visualise and diagnose architecture on request or for substantial structural investigations. |
+| `codegraph` | Explore complex code relationships and change impact through an optional local CLI. |
+| `task-routing` | Recommend a proportionate execution strategy and reasoning effort when warranted by complexity, risk or uncertainty. |
+| `ponytail` | Challenge unnecessary complexity in implementation, architecture and refactoring. |
+| `test-and-debug` | Investigate defects, verify behaviour changes and prevent regressions. |
+| `code-review` | Provide evidence-based quality reviews when requested or for substantial changes. |
+| `skillspector` | Review external skills before integration or updates. |
+| `security-audit` | Assess application security on request or when needed before release. |
+| `release-check` | Assess readiness before important deliveries, release candidates or publication. |
 
-Skills are used selectively according to the project's
-requirements and the current task.
+Architecture Map supports **MAP** (understand and represent), **DIAGNOSE** (investigate structural risks) and **FULL** (combine both). It can produce editable Mermaid diagrams and standalone HTML reports with locally rendered assets. Rendering is optional; Markdown and Mermaid sources remain available as a fallback. Generated reports are created on demand, not committed by default.
 
-Architecture Map offers **MAP** for understanding structure,
-**DIAGNOSE** for structural risks, and **FULL** for both. It prefers
-editable Mermaid diagrams and can produce standalone HTML reports when
-requested. Saved diagrams retain their Mermaid source; HTML reports
-embed local assets and do not require external rendering services.
+## Environment and optional tooling
 
-## Environment Requirements
+No application runtime, framework or package manager is required merely to start from this template.
 
-The template does not require a specific application
-runtime, language or framework.
-
-Git is needed for version control. The local integrity checks use
-Python 3.9 or later; the workflow's skill metadata check uses Ruby.
-GitHub Actions runs these checks and downloads its pinned, verified
-Gitleaks CLI for secret detection.
+Git is used for version control. The local integrity scripts require Python 3.9 or later; the workflow's skill metadata check uses Ruby. GitHub Actions runs repository checks and downloads the pinned Gitleaks CLI with checksum verification for secret detection.
 
 Optional agent tooling is separate from application dependencies:
 
-- CodeGraph CLI is used only for relevant code exploration; disable
-  telemetry with `CODEGRAPH_TELEMETRY=0` for each command.
-- SkillSpector CLI is used for external skill reviews in static-only
-  mode. Its skill documents the supported version and installation
-  prerequisites; static scans can contact OSV.dev.
-- Mermaid CLI (`mmdc`) can render architecture diagrams locally for
-  standalone HTML reports. Rendering may require Node.js and a compatible
-  local headless browser. None is required for ordinary initialisation;
-  Markdown and editable Mermaid remain available as a fallback.
+| Tool | Purpose and considerations |
+| --- | --- |
+| CodeGraph CLI | Code exploration when useful. Set `CODEGRAPH_TELEMETRY=0` for every command. |
+| SkillSpector CLI | Static-only external skill reviews; see its skill for supported versions and prerequisites. Static scans can contact OSV.dev. |
+| Mermaid CLI (`mmdc`) | Local diagram rendering for HTML reports. May require Node.js and a compatible headless browser. |
 
-Required tools and compatible versions are verified
-during project initialisation or when a relevant
-capability is requested.
+The initialisation skill or the relevant capability verifies required tools and compatible versions. Missing tools are proposed for installation, not installed without approval. Mermaid CLI and its rendering prerequisites are not required for ordinary initialisation.
 
-Missing tools are proposed for installation.
-No installation is performed without user approval.
+## Continuous integration
 
-## Continuous Integration
+The template provides repository integrity checks, secret detection and GitHub Actions dependency update proposals through Dependabot.
 
-The template includes:
+`.github/workflows/ci.yml.template` is an empty placeholder, not an active workflow. Suitable application-specific build, test and other checks are configured after the project stack and architecture are approved. Deployment and release automation are introduced only when justified and authorised.
 
-- Repository integrity checks.
-- Secret detection.
-- GitHub Actions dependency update proposals.
+Use placeholder values in environment example files. Never commit actual secrets.
 
-The empty `.github/workflows/ci.yml.template` is a placeholder, not an active workflow.
-Project-specific CI is configured during initialisation
-according to the selected technology stack.
-
-Deployment and release automation are introduced
-only when required.
-
-Environment example files must contain placeholders, never real secrets.
+Passing CI means its configured checks passed; it is not proof of complete security, accessibility or application correctness.
 
 ## Maintenance
 
-External skills are tracked in `.agents/skills.json`
-using their official sources and installed revisions.
+External skills are recorded in `.agents/skills.json` with their authoritative source, approved revision and integrity information. Custom skills are versioned directly in the repository and are not listed in this external-skill registry.
 
-Each external skill's `integrity` maps every bundle-relative POSIX file
-path, sorted by path, to its SHA-256 digest. CI checks the complete local
-file set and rejects symlinks; custom skills are not in this registry.
-For an approved update, verify the upstream revision, review all changes
-and licences, then explicitly update the revision and the sorted file
-digests together. Run `python3 scripts/verify_skill_integrity.py` and
-`python3 scripts/test_skill_integrity.py` afterwards. Never refresh
-digests merely to make a failed check pass.
+Each external skill's `integrity` maps every bundle-relative POSIX path, sorted by path, to its SHA-256 file digest. The integrity verifier checks the complete local file set and rejects symlinks.
 
-Dependency and skill updates should be reviewed
-before being applied.
+For approved external skill updates:
 
-Use `$stack-context` to review the technical environment,
-compatibility and available dependency updates.
+1. Verify the official source, exact revision and applicable licences.
+2. Review the complete candidate bundle with SkillSpector before activating it.
+3. Integrate only after a satisfactory assessment and user approval.
+4. Preserve required notices and explicitly record approved intentional differences.
+5. Update the revision and sorted integrity digests together.
+6. Run the available validators, including the following checks from the repository root:
 
-Use an explicit skill maintenance request to review
-externally sourced skills.
+```bash
+python3 scripts/verify_skill_integrity.py
+python3 scripts/test_skill_integrity.py
+```
 
-## Development Principles
+Never refresh hashes merely to make a failed check pass. Review changes to bundle files and registry hashes together.
 
-- Technology and agent independence.
-- Simplicity and maintainability.
-- Security and privacy by design.
-- Accessibility by design.
-- Reproducible development environments.
-- Proportionate testing and verification.
+Use `$stack-context` to review technology versions, compatibility and available updates when relevant. Review external skill maintenance separately. A project created from the template can evolve independently.
+
+## Development principles
+
+- Technology independence and proportionate engineering.
+- Security, privacy and accessibility by design.
+- Reproducible environments and evidence-based verification.
+- Minimal, focused changes and meaningful tests.
 - Human oversight of significant decisions.
+- Concise documentation and transparent reporting of limitations.
 
-Detailed agent instructions are available in `AGENTS.md`.
+See `AGENTS.md` for detailed collaboration and approval rules.
 
-## Version Control
+## Version control
 
-The project follows Conventional Commits.
+The project follows Conventional Commits. The agent proposes concise commit messages for meaningful changes; staging, committing, pushing and releasing require explicit user authorisation.
 
-Agent-generated commit messages are suggestions
-and require human approval before execution.
+## Intended use
 
-## Intended Use
-
-This template is intended for private use. Externally sourced skills
-retain their own licences and notices; review distribution terms before
-sharing the template or a derived project.
+This template is intended for private use. Externally sourced skills retain their own licences and notices; review the applicable distribution terms before sharing the template or a derived project.
